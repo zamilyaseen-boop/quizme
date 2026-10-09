@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZML STORE | Luxury Timepieces</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 60px;
+            z-index: 100;
+            background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #d4af37;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #e0e0e0;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .cart-btn {
+            color: #d4af37;
+        }
+
+        /* --- Hero Scroll Animation --- */
+        .hero-scroll-container {
+            height: 400vh; 
+            position: relative;
+            background-color: #000;
+        }
+
+        .canvas-container {
+            position: sticky;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+            pointer-events: none;
+            width: 100%;
+            transition: opacity 0.4s ease;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            color: #ffffff;
+            text-shadow: 0px 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: #d4af37;
+            font-weight: 300;
+            text-shadow: 0px 5px 15px rgba(0,0,0,0.8);
+        }
+
+        .hidden-on-scroll {
+            opacity: 0 !important;
+            pointer-events: none;
+            transform: translateY(-20px);
+        }
+
+        /* --- E-commerce Section --- */
+        .content-section {
+            padding: 120px 60px;
+            background-color: #0a0a0a;
+            min-height: 100vh;
+            position: relative;
+            z-index: 10;
+        }
+
+        .content-section h2 {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            font-size: 3rem;
+            color: #d4af37;
+            margin-bottom: 60px;
+        }
+
+        .product-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .product-card {
+            background: #111;
+            padding: 30px;
+            border-radius: 5px;
+            text-align: center;
+            width: 320px;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: #d4af37;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .product-card p {
+            color: #888;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        /* --- Buttons --- */
+        .card-actions, .detail-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .detail-actions {
+            margin-top: 0;
+        }
+
+        .btn-outline, .btn-buy, .btn-solid {
+            padding: 12px 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 4px;
+            width: 100%;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        .btn-buy {
+            background-color: #fff;
+            color: #000;
+            border: 1px solid #fff;
+        }
+
+        .btn-buy:hover {
+            background-color: #e0e0e0;
+        }
+
+        .btn-solid {
+            background-color: #d4af37;
+            color: #000;
+            border: 1px solid #d4af37;
+            padding: 18px 30px;
+            font-size: 1rem;
+        }
+
+        .btn-solid:hover {
+            background-color: #c49f2f;
+            transform: scale(1.02);
+        }
+
+        /* --- Dynamic Product Detailed View --- */
+        .product-detail-view {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #050505;
+            z-index: 500;
+            overflow-y: auto;
+            transform: translateY(100%);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-detail-view.active {
+            transform: translateY(0);
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 40px;
+            left: 60px;
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 510;
+            transition: color 0.3s ease;
+        }
+
+        .back-btn:hover {
+            color: #d4af37;
+        }
+
+        .detail-content {
+            display: flex;
+            min-height: 100vh;
+            padding: 100px 60px 60px;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 60px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.6s ease 0.2s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+        }
+
+        .product-detail-view.active .detail-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .detail-image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #1a1a1a 0%, #080808 70%);
+            border-radius: 10px;
+            padding: 40px;
+            height: 70vh;
+        }
+
+        .detail-image-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.8));
+        }
+
+        .detail-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .detail-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: #d4af37;
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        .detail-price {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .detail-desc {
+            color: #aaa;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        .specs-list {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .specs-list li {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            color: #ccc;
+        }
+
+        .specs-list li span:first-child {
+            color: #d4af37;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- Apple-style Side Cart Overlay --- */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 450px;
+            max-width: 100vw;
+            height: 100vh;
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+        }
+
+        .cart-overlay.active {
+            transform: translateX(0);
+        }
+
+        .cart-header {
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .cart-header h2 {
+            font-family: 'Playfair Display', serif;
+            color: #d4af37;
+            font-size: 1.8rem;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .close-cart:hover {
+            transform: rotate(90deg);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(255,255,255,0.03);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .cart-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-details h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-details p {
+            color: #d4af37;
+            font-size: 0.9rem;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.8rem;
+        }
+
+        .remove-btn:hover {
+            color: #ff4d4d;
+        }
+
+        .cart-footer {
+            padding: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.5);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* --- Toast Notification --- */
+        .toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(212, 175, 55, 0.9);
+            color: #000;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        
+        .empty-cart-msg {
+            text-align: center;
+            color: #666;
+            margin-top: 40px;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 900px) {
+            .detail-content {
+                flex-direction: column;
+                padding: 100px 20px 40px;
+            }
+            .detail-image-container {
+                width: 100%;
+                height: 40vh;
+            }
+            .detail-title {
+                font-size: 2.5rem;
+            }
+            .cart-overlay {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Store Wrapper -->
+    <div id="main-store">
+        <!-- Navigation -->
+        <nav class="navbar" id="top-navbar">
+            <div class="logo">ZML STORE</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#watches">Watches</a></li>
+                <li><a href="#about">Our Story</a></li>
+                <li><a class="cart-btn" onclick="openCart()">Cart (<span id="nav-cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+
+        <!-- Scroll Animation Hero Section -->
+        <section class="hero-scroll-container" id="home">
+            <div class="canvas-container">
+                <canvas id="hero-canvas"></canvas>
+                
+                <div class="hero-text" id="main-hero-text">
+                    <h1>The Art of Perfection</h1>
+                    <p>Scroll to explore the iconic Rolex craftsmanship.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rest of the E-commerce Site -->
+        <section class="content-section" id="watches">
+            <h2>Featured Collections</h2>
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card" onclick="openProduct('submariner')">
+                    <img src="submariner.png" alt="Rolex Submariner" class="product-img">
+                    <h3>Rolex Submariner</h3>
+                    <p>$10,250</p>
+                    <div class="card-actions">
+                        <button class="btn-outline" onclick="event.stopPropagation(); addToCart('submariner')">Add to Cart</button>
+                        <button class="btn-buy" onclick="event.stopPropagation(); buyNow('submariner')">Buy Now</button>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card" onclick="openProduct('daytona')">
+                    <img src="dayonta.png" alt="Rolex Daytona" class="product-img">
+                    <h3>Rolex Daytona</h3>
+                    <p>$14,800</p>
+                    <div class="card-actions">
+                        <button class="btn-outline" onclick="event.stopPropagation(); addToCart('daytona')">Add to Cart</button>
+                        <button class="btn-buy" onclick="event.stopPropagation(); buyNow('daytona')">Buy Now</button>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card" onclick="openProduct('datejust')">
+                    <img src="datejust.png" alt="Rolex Datejust" class="product-img">
+                    <h3>Rolex Datejust</h3>
+                    <p>$8,500</p>
+                    <div class="card-actions">
+                        <button class="btn-outline" onclick="event.stopPropagation(); addToCart('datejust')">Add to Cart</button>
+                        <button class="btn-buy" onclick="event.stopPropagation(); buyNow('datejust')">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Slide-in Product Detail Page -->
+    <div class="product-detail-view" id="product-page">
+        <a class="back-btn" onclick="closeProduct()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Back to Collection
+        </a>
+        <div class="detail-content">
+            <div class="detail-image-container">
+                <img id="detail-img" src="" alt="Watch Image">
+            </div>
+            <div class="detail-info">
+                <h1 class="detail-title" id="detail-title">Watch Name</h1>
+                <div class="detail-price" id="detail-price">$0</div>
+                <p class="detail-desc" id="detail-desc">Watch description goes here.</p>
+                
+                <ul class="specs-list">
+                    <li><span>Material</span> <span id="spec-material">Oystersteel</span></li>
+                    <li><span>Size</span> <span id="spec-size">40 mm</span></li>
+                    <li><span>Calibre</span> <span id="spec-calibre">3235 Manufacture Rolex</span></li>
+                </ul>
+                
+                <div class="detail-actions">
+                    <button class="btn-solid" onclick="addToCart(currentActiveProduct)">Add to Cart</button>
+                    <button class="btn-buy" style="padding: 18px 30px; font-size: 1rem;" onclick="buyNow(currentActiveProduct)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide-in Cart Overlay -->
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" onclick="closeCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <div class="empty-cart-msg">Your cart is empty.</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-price">$0</span>
+            </div>
+            <button class="btn-buy" style="width: 100%; padding: 20px; font-size: 1.1rem;" onclick="checkout()">Secure Checkout</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast-notification">Item added to cart!</div>
+
+    <script>
+        /* =========================================
+           1. CART SYSTEM LOGIC
+        ========================================= */
+        let cart = [];
+        let currentActiveProduct = null;
+        
+        const productDatabase = {
+            'submariner': {
+                title: 'Rolex Submariner',
+                price: '$10,250',
+                image: 'submariner.png',
+                desc: 'The Rolex Submariner is the reference among divers\' watches. It features a unidirectional rotatable bezel and solid-link Oyster bracelet. The latest generation remains faithful to the original model launched in 1953.',
+                material: 'Oystersteel & Yellow Gold',
+                size: '41 mm',
+                calibre: '3235, Manufacture Rolex',
+                numPrice: 10250
+            },
+            'daytona': {
+                title: 'Rolex Daytona',
+                price: '$14,800',
+                image: 'dayonta.png',
+                desc: 'Born to race, the Cosmograph Daytona is the ultimate tool watch for those with a passion for driving and speed. Introduced in 1963, it was designed to meet the demands of professional racing drivers.',
+                material: 'Oystersteel',
+                size: '40 mm',
+                calibre: '4131, Manufacture Rolex',
+                numPrice: 14800
+            },
+            'datejust': {
+                title: 'Rolex Datejust',
+                price: '$8,500',
+                image: 'datejust.png',
+                desc: 'The classic watch of reference. The Datejust is the archetype of the classic watch thanks to functions and aesthetics that never go out of fashion. Featuring a stunning blue dial and the iconic Jubilee bracelet.',
+                material: 'Oystersteel and White Gold',
+                size: '36 mm',
+                calibre: '3235, Manufacture Rolex',
+                numPrice: 8500
+            }
+        };
+
+        function addToCart(productId) {
+            const product = productDatabase[productId];
+            cart.push(product);
+            updateCartUI();
+            showToast(`${product.title} Added to Cart`);
+        }
+
+        function buyNow(productId) {
+            addToCart(productId);
+            openCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            // Update Nav Counter
+            document.getElementById('nav-cart-count').innerText = cart.length;
+            
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+            
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="empty-cart-msg">Your cart is empty.</div>`;
+                document.getElementById('cart-total-price').innerText = '$0';
+                return;
+            }
+
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.numPrice;
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.title}">
+                        <div class="cart-item-details">
+                            <h4>${item.title}</h4>
+                            <p>${item.price}</p>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+                    </div>
+                `;
+            });
+
+            // Format total with commas
+            document.getElementById('cart-total-price').innerText = '$' + total.toLocaleString();
+        }
+
+        function openCart() {
+            document.getElementById('cart-overlay').classList.add('active');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeCart() {
+            document.getElementById('cart-overlay').classList.remove('active');
+            document.body.style.overflow = 'auto'; 
+        }
+
+        function checkout() {
+            if(cart.length === 0) {
+                alert("Your cart is empty!");
+            } else {
+                alert("Proceeding to Apple Pay / Secure Checkout...");
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            toast.innerText = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        /* =========================================
+           2. PRODUCT DETAIL PAGE TRANSITION
+        ========================================= */
+        const productPage = document.getElementById('product-page');
+
+        function openProduct(productId) {
+            currentActiveProduct = productId;
+            const data = productDatabase[productId];
+            
+            document.getElementById('detail-title').innerText = data.title;
+            document.getElementById('detail-price').innerText = data.price;
+            document.getElementById('detail-img').src = data.image;
+            document.getElementById('detail-desc').innerText = data.desc;
+            document.getElementById('spec-material').innerText = data.material;
+            document.getElementById('spec-size').innerText = data.size;
+            document.getElementById('spec-calibre').innerText = data.calibre;
+
+            productPage.classList.add('active');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeProduct() {
+            productPage.classList.remove('active');
+            document.body.style.overflow = 'auto'; 
+        }
+
+        /* =========================================
+           3. CANVAS SCROLL ANIMATION 
+        ========================================= */
+        const canvas = document.getElementById('hero-canvas');
+        const context = canvas.getContext('2d');
+        
+        const topNavbar = document.getElementById('top-navbar');
+        const mainHeroText = document.getElementById('main-hero-text');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const frameCount = 95; 
+
+        const currentFrame = index => (
+          `./images/${(index + 1).toString().padStart(2, '0')}.jpg`
+        );
+
+        const images = [];
+
+        for (let i = 0; i < frameCount; i++) {
+          const img = new Image();
+          img.src = currentFrame(i);
+          images.push(img);
+        }
+
+        images[0].onload = renderFirstFrame;
+
+        function renderFirstFrame() {
+            render(images[0]);
+        }
+
+        function calculateFrameIndex() {
+            const container = document.querySelector('.hero-scroll-container');
+            const maxScroll = container.scrollHeight - window.innerHeight;
+            let scrollTop = window.scrollY;
+            
+            if (scrollTop < 0) scrollTop = 0;
+            if (scrollTop > maxScroll) scrollTop = maxScroll;
+
+            const scrollFraction = scrollTop / maxScroll;
+            const frameIndex = Math.min(
+                frameCount - 1,
+                Math.floor(scrollFraction * frameCount)
+            );
+            return frameIndex;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                topNavbar.classList.add('hidden-on-scroll');
+                mainHeroText.classList.add('hidden-on-scroll');
+            } else {
+                topNavbar.classList.remove('hidden-on-scroll');
+                mainHeroText.classList.remove('hidden-on-scroll');
+            }
+
+            requestAnimationFrame(() => {
+                const frameIndex = calculateFrameIndex();
+                if (images[frameIndex]) {
+                    render(images[frameIndex]);
+                }
+            });  
+        });
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const frameIndex = calculateFrameIndex();
+            render(images[frameIndex] || images[0]);
+        });
+
+        function render(img) {
+            const hRatio = canvas.width / img.width;
+            const vRatio = canvas.height / img.height;
+            const ratio = Math.max(hRatio, vRatio);
+            
+            const centerShift_x = (canvas.width - img.width * ratio) / 2;
+            const centerShift_y = (canvas.height - img.height * ratio) / 2;
+            
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(
+                img, 0, 0, img.width, img.height,
+                centerShift_x, centerShift_y, img.width * ratio, img.height * ratio
+            );
+        }
+    </script>
+</body>
+</html>
